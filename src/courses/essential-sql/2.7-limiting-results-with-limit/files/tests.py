@@ -2,7 +2,7 @@ import sqlite3
 import main
 import sys
 import json
-from prettytable import from_db_cursor, MARKDOWN
+from prettytable import from_db_cursor
 
 con = sqlite3.connect("tutorial.db")
 main.setup(connection=con)

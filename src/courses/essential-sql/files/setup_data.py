@@ -1,7 +1,7 @@
 import sqlite3
 import os
 from faker import Faker
-from prettytable import from_db_cursor, MARKDOWN
+from prettytable import from_db_cursor
 from enum import Enum
 
 
