@@ -1,6 +1,6 @@
 # PythonExpert
 
-Source code for [pythonexpert.dev](https://www.pythonexpert.dev) — a free,
+Source code for [pythonexpert.dev](https://pythonexpert.dev) — a free,
 open-source site for learning to program, one interactive lesson at a time.
 
 ## Tech stack
