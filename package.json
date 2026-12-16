@@ -12,7 +12,8 @@
 		"build-monaco": "node builds/build-monaco.js",
 		"debugstart": "DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
 		"benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy",
-		"s3:sync": "aws s3 sync _site/ s3://pythonexpert-web/static --delete",
+		"s3:sync": "aws s3 sync _site/ s3://pythonexpert-web/static --delete --exclude js/pyright/pyright.worker.js && npm run s3:pyright",
+		"s3:pyright": "gzip -9 -n -c _site/js/pyright/pyright.worker.js | aws s3 cp - s3://pythonexpert-web/static/js/pyright/pyright.worker.js --content-encoding gzip --content-type text/javascript",
 		"cloudfront:clearCache": "aws cloudfront create-invalidation --distribution-id E1WZICBZJ43601 --path \"/*\"",
 		"deploy": "rm -rf _site && npm run build && npm run s3:sync && npm run cloudfront:clearCache",
 		"test": "node --test tests/",
@@ -53,7 +54,9 @@
 		"typed.js": "^2.1.0"
 	},
 	"dependencies": {
+		"browser-basedpyright": "1.40.2",
 		"instant.page": "^5.2.0",
-		"tailwindcss": "^3.4.1"
+		"tailwindcss": "^3.4.1",
+		"vscode-jsonrpc": "8.2.1"
 	}
 }

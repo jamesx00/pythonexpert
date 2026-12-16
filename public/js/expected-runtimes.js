@@ -4,4 +4,5 @@ const EXPECTED_RUNTIMES = {
 	python: "3.10.0",
 	javascript: "16.3.0",
 	typescript: "4.2.3",
+	c: "10.2.0",
 };
