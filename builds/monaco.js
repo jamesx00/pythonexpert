@@ -1,5 +1,6 @@
 import { initVimMode } from "monaco-vim";
 import * as monaco from "monaco-editor/esm/vs/editor/editor.main.js";
+import { enablePython, WORKSPACE } from "./python-language.js";
 
 self.MonacoEnvironment = {
 	getWorkerUrl: function (moduleId, label) {
@@ -18,6 +19,26 @@ self.MonacoEnvironment = {
 		return "/js/monaco-editor/editor/editor.worker.js";
 	},
 };
+
+// Match the execution server: TypeScript 4.2 on Node 16. Every file is its own
+// module, so files of different file groups do not share top-level names.
+function configureTypeScript() {
+	const ts = monaco.languages.typescript;
+	const compilerOptions = {
+		target: ts.ScriptTarget.ES2020,
+		module: ts.ModuleKind.CommonJS,
+		moduleDetection: 3, // force
+		allowNonTsExtensions: true,
+		allowJs: true,
+		checkJs: true,
+	};
+	ts.typescriptDefaults.setCompilerOptions(compilerOptions);
+	ts.javascriptDefaults.setCompilerOptions(compilerOptions);
+	ts.javascriptDefaults.setDiagnosticsOptions({
+		noSemanticValidation: false,
+		noSyntaxValidation: false,
+	});
+}
 
 /**
  * @typedef {number} MonacoFileId
@@ -146,6 +167,11 @@ class MultipleFileGroupEditor {
 		 */
 		this.openedFileHistory = {};
 
+		configureTypeScript();
+		enablePython(
+			monaco,
+			this.fileGroups.filter((fg) => fg.common).map((fg) => `${WORKSPACE}/${fg.id}`)
+		);
 		this.initializeModels();
 
 		this.editor = monaco.editor.create(
@@ -291,7 +317,7 @@ class MultipleFileGroupEditor {
 
 		this.models[this.currentFileGroupId][newFileId] = {
 			file: newFile,
-			model: monaco.editor.createModel(newFile.content, newFile.file_type),
+			model: this.createModel(newFile.content, newFile.file_type, this.currentFileGroupId, fileName),
 		};
 		const newFileButton = this.createTabButton(newFile);
 		const addFileButton = document.getElementById("add-new-file-button");
@@ -312,8 +338,23 @@ class MultipleFileGroupEditor {
 		if (fileName.endsWith(".py")) return "python";
 		if (fileName.endsWith(".js")) return "javascript";
 		if (fileName.endsWith(".ts")) return "typescript";
+		if (fileName.endsWith(".c")) return "c";
 		if (fileName.endsWith(".sql")) return "sql";
 		return "plaintext";
+	}
+
+	/**
+	 * Create a model at file:///workspace/<group id>/<file name>, so the language
+	 * services see each file group as one directory.
+	 * @param {string} content
+	 * @param {string} language
+	 * @param {MonacoFileGroupId} fileGroupId
+	 * @param {string} fileName
+	 */
+	createModel(content, language, fileGroupId, fileName) {
+		const uri = monaco.Uri.file(`${WORKSPACE}/${fileGroupId}/${fileName}`);
+		// Two files with one name in a group: keep the second without a URI, as before.
+		return monaco.editor.createModel(content, language, monaco.editor.getModel(uri) ? undefined : uri);
 	}
 
 	initializeModels() {
@@ -326,7 +367,7 @@ class MultipleFileGroupEditor {
 				const fileContent = this.translateContent(file.content);
 				this.models[fileGroup.id][file.id] = {
 					file: file,
-					model: monaco.editor.createModel(fileContent, fileType),
+					model: this.createModel(fileContent, fileType, fileGroup.id, file.file_name),
 				};
 			}
 		}

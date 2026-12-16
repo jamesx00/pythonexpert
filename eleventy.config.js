@@ -47,6 +47,8 @@ module.exports = function (eleventyConfig) {
 		"./node_modules/marked/marked.min.js": "/js/marked.min.js",
 		"./node_modules/instant.page/instantpage.js": "/js/instantpage.js",
 		"./node_modules/monaco-editor/min": "/js/monaco-editor/min",
+		"./node_modules/browser-basedpyright/dist/pyright.worker.js":
+			"/js/pyright/pyright.worker.js",
 		"./src/admin/config.yml": "./admin/config.yml",
 		"./src/static/img": "/static/img",
 	});
