@@ -63,6 +63,20 @@ file_groups:
         source: index.ts
     id: 4
     name: TypeScript
+  - common: false
+    files:
+      - file_name: main.c
+        file_type: c
+        id: 427
+        is_closable: false
+        is_edit_focus: true
+        is_editable: true
+        is_hidden: false
+        is_main: true
+        is_test_file: false
+        source: main.c
+    id: 5
+    name: C
 ---
 
 This is a free code execution environment that allows you to run code in the browser. It's a great way to test code snippets and experiment with different programming languages.
