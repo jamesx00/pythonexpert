@@ -210,10 +210,10 @@
 			"version": "3.10.0",
 			"run": {
 				"stdout": "",
-				"stderr": "Traceback (most recent call last):\n  File \"/piston/jobs/3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f/tests.py\", line 7, in <module>\n    import main\n  File \"/piston/jobs/3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f/main.py\", line 1\n    def contains_duplicate(nums)\n                                ^\nSyntaxError: expected ':'\n",
+				"stderr": "Traceback (most recent call last):\n  File \"/box/submission/tests.py\", line 7, in <module>\n    import main\n  File \"/box/submission/main.py\", line 1\n    def contains_duplicate(nums)\n                                ^\nSyntaxError: expected ':'\n",
 				"code": 1,
 				"signal": null,
-				"output": "Traceback (most recent call last):\n  File \"/piston/jobs/3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f/tests.py\", line 7, in <module>\n    import main\n  File \"/piston/jobs/3f2a9c1e-7b4d-4e8a-9c2f-1a2b3c4d5e6f/main.py\", line 1\n    def contains_duplicate(nums)\n                                ^\nSyntaxError: expected ':'\n"
+				"output": "Traceback (most recent call last):\n  File \"/box/submission/tests.py\", line 7, in <module>\n    import main\n  File \"/box/submission/main.py\", line 1\n    def contains_duplicate(nums)\n                                ^\nSyntaxError: expected ':'\n"
 			}
 		},
 		"expectedDisplay": {

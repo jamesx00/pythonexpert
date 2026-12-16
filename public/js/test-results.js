@@ -13,9 +13,7 @@
 		} else {
 			outputText = run.stdout + run.stderr;
 		}
-		outputText = outputText.replace(/\/piston\/jobs\/[0-9a-zA-Z-].*?'/g, "'"); // replace piston path ends with job id
-		outputText = outputText.replace(/\/piston\/jobs\/[0-9a-zA-Z-].*?\//g, ""); // replace piston path following by slash
-		outputText = outputText.replace(/\/piston\/jobs\/[0-9a-zA-Z-].*/g, ""); // replace piston path to current job
+		outputText = outputText.replace(/\/box\/submission\//g, ""); // strip sandbox path from file names
 		outputText = outputText.replace(/\/piston\/packages/g, "");
 
 		if (outputText === "") {
