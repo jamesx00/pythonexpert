@@ -5,5 +5,5 @@ module.exports = {
 	base_url:
 		process.env.DEVELOPMENT === "true"
 			? "http://localhost:8080"
-			: "https://www.pythonexpert.dev",
+			: "https://pythonexpert.dev",
 };
